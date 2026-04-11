@@ -1,0 +1,171 @@
+/* ===============================
+   Login Page – Match Signup UI
+================================ */
+
+/* Page wrapper */
+.login-page {
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top,
+    #242424 0%,
+    #121212 60%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* Login card (same as signup card) */
+.login-card {
+  width: 100%;
+  max-width: 520px;
+  background: #1c1c1e;
+  border-radius: 22px;
+  padding: 40px 36px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Inputs */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 52px;
+  background: #2c2c2e;
+  border: 1px solid #3a3a3c;
+  border-radius: 12px;
+  padding: 0 44px;
+  color: #fff;
+  font-size: 15px;
+}
+
+.input-wrapper input::placeholder {
+  color: #8e8e93;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: #d89357;
+}
+
+/* Icons */
+.icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+
+.eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Row */
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c7c7cc;
+}
+
+.forgot {
+  color: #d89357;
+  text-decoration: none;
+}
+
+/* Main Button */
+.login-btn {
+  height: 54px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #c57a3a, #e1a46c);
+  color: #1c1c1e;
+  cursor: pointer;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8e8e93;
+  font-size: 13px;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: #3a3a3c;
+}
+
+/* Google Button */
+.google-btn {
+  height: 52px;
+  background: #2c2c2e;
+  border: 1px solid #3a3a3c;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.google-icon {
+  font-weight: bold;
+  color: #4285f4;
+}
+
+/* Footer */
+.footer-text {
+  text-align: center;
+  font-size: 14px;
+  color: #8e8e93;
+}
+
+.footer-text a {
+  color: #d89357;
+  text-decoration: none;
+}

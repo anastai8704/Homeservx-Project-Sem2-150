@@ -1,0 +1,216 @@
+/* ===============================
+   Balance Cards (Top)
+================================ */
+.balance-cards {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.balance-card {
+  background: #1f1f1f;
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.balance-card.primary {
+  background: linear-gradient(135deg, #f4a261, #e76f51);
+  color: #111;
+}
+
+.balance-label {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+.balance-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.balance-change {
+  font-size: 13px;
+}
+
+.balance-change.positive {
+  color: #6ee7b7;
+}
+
+.balance-change.negative {
+  color: #f87171;
+}
+
+/* ===============================
+   Action Buttons
+================================ */
+.action-buttons {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.action-btn {
+  padding: 10px 22px;
+  border-radius: 12px;
+  background: #1f1f1f;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #f4a261, #e76f51);
+  color: #111;
+}
+
+/* ===============================
+   Wallet Content Grid
+================================ */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 26px;
+}
+
+/* ===============================
+   Wallet List
+================================ */
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wallet-item {
+  background: #1f1f1f;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.wallet-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  margin-right: 14px;
+}
+
+.wallet-icon.btc {
+  background: #f7931a;
+  color: #111;
+}
+
+.wallet-icon.eth {
+  background: #627eea;
+  color: #fff;
+}
+
+.wallet-info {
+  flex: 1;
+}
+
+.wallet-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wallet-address {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+.wallet-balance {
+  text-align: right;
+}
+
+.wallet-amount {
+  font-weight: 600;
+}
+
+.wallet-usd {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* ===============================
+   QR Section
+================================ */
+.qr-section {
+  background: #1f1f1f;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.qr-code {
+  width: 160px;
+  height: 160px;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ddd;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.qr-address {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 16px;
+  text-align: center;
+  word-break: break-all;
+}
+
+.qr-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.qr-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #1f1f1f;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+  cursor: pointer;
+}
+
+.qr-btn.primary {
+  background: linear-gradient(135deg, #f4a261, #e76f51);
+  color: #111;
+}
+
+/* ===============================
+   Light Theme Support
+================================ */
+[data-theme="light"] .balance-card,
+[data-theme="light"] .wallet-item,
+[data-theme="light"] .qr-section {
+  background: #ffffff;
+  color: #111;
+}
+
+[data-theme="light"] .action-btn,
+[data-theme="light"] .qr-btn {
+  background: #f3f3f3;
+  color: #111;
+}

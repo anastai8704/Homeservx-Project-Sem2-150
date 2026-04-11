@@ -1,0 +1,130 @@
+/* ===============================
+   Dashboard Header
+================================ */
+.header {
+  display: flex;
+  
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #2a2b2f;
+}
+
+/* ===============================
+   Left Section
+================================ */
+.header-left h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.header-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ===============================
+   Right Section
+================================ */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ===============================
+   Notification Button
+================================ */
+.notification-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #f4a261;
+  color: #111;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+/* ===============================
+   User Menu (Pill Style)
+================================ */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  background: #1f1f1f;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Avatar */
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f4a261, #e76f51);
+  color: #111;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* User Info */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.user-role {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ===============================
+   Light Theme Support
+================================ */
+[data-theme="light"] .header-left h1 {
+  color: #111;
+}
+
+[data-theme="light"] .header-subtitle {
+  color: #666;
+}
+
+[data-theme="light"] .notification-btn,
+[data-theme="light"] .user-menu {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+}
+
+[data-theme="light"] .user-name {
+  color: #111;
+}
+
+[data-theme="light"] .user-role {
+  color: #777;
+}

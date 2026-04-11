@@ -1,0 +1,226 @@
+/* ===============================
+   HEADER AREA
+================================ */
+
+.header-area {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  background: transparent;
+  backdrop-filter: blur(10px);
+}
+
+/* Sticky behavior */
+.header-sticky {
+  position: fixed;
+}
+
+/* ===============================
+   CONTAINER & GRID
+================================ */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.row {
+  display: flex;
+}
+
+.col-12 {
+  width: 100%;
+}
+
+/* ===============================
+   MAIN NAV
+================================ */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+/* ===============================
+   LOGO
+================================ */
+
+.logo {
+  width: 200px;
+  height: 100px;
+  margin-top: 50px;
+  margin-left: -200px;
+  background-image: url("../images/HSX_Logo.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* ===============================
+   NAV MENU
+================================ */
+
+.nav {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  display: inline-block;
+}
+
+.nav li a {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  opacity: 0.85;
+}
+
+/* Active & hover */
+.nav li a.active,
+.nav li a:hover {
+  color: linear-gradient(135deg, #c57a3a, #e1a46c);
+
+  opacity: 1;
+}
+
+/* ===============================
+   Login / SignUp  BUTTON
+================================ */
+
+.main-white-button a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #c57a3a, #e1a46c);
+  color: black;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+
+
+/* ===============================
+   MOBILE MENU TRIGGER
+================================ */
+
+.menu-trigger {
+  display: none;
+  cursor: pointer;
+}
+
+.menu-trigger span {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ===============================
+   ANIMATION (WOW)
+================================ */
+
+.wow {
+  visibility: visible;
+}
+
+.slideInDown {
+  animation: slideInDown 0.75s ease forwards;
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 991px) {
+  .nav {
+    display: none;
+  }
+
+  .menu-trigger {
+    display: block;
+  }
+}
+
+.profile-menu {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Profile icon */
+.profile-icon {
+  font-size: 26px;
+  color: #ffffff;
+  padding: 8px 12px;
+  transition: color 0.3s ease;
+}
+
+.profile-icon:hover {
+  color: #f5a623; /* orange hover */
+}
+
+/* Dropdown menu */
+.profile-menu ul {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #1e1e1e;
+  min-width: 160px;
+  border-radius: 6px;
+  padding: 8px 0;
+  display: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+/* Show dropdown on hover */
+.profile-menu:hover ul {
+  
+  display: block;
+}
+
+/* Dropdown items */
+.profile-menu ul li {
+  list-style: none;
+}
+
+.profile-menu ul li a {
+  display: block;
+  padding: 10px 16px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.profile-menu ul li a:hover {
+  background: #f5a623;
+  color: #000;
+}

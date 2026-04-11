@@ -1,0 +1,189 @@
+/* ==============================
+   PAGE
+================================ */
+.signup-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1c1c1e, #141414);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==============================
+   CARD
+================================ */
+.signup-card {
+  margin-top: 50px;
+  width: 100%;
+  max-width: 620px;
+  background: #1c1c1e;
+  padding: 40px;
+  border-radius: 18px;
+;
+}
+
+/* ==============================
+   FORM
+================================ */
+.signup-form {
+  width: 100%;
+}
+
+/* ==============================
+   FORM GROUP
+================================ */
+.signup-group {
+  margin-bottom: 22px;
+}
+
+.signup-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+/* ==============================
+   INPUT
+================================ */
+.signup-input-wrap {
+  position: relative;
+}
+
+.signup-input-wrap input {
+  width: 100%;
+  height: 52px;
+  background: #2c2c2e;
+  border: 1px solid #2c2c2e;
+  border-radius: 14px;
+  padding: 0 44px;
+  font-size: 15px;
+  color: #ffffff;
+  outline: none;
+}
+
+.signup-input-wrap input::placeholder {
+  color: #8e8e93;
+}
+
+.signup-input-wrap input:focus {
+  border-color: #d89357;
+}
+
+/* ==============================
+   ICONS
+================================ */
+.signup-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #8e8e93;
+}
+
+.signup-eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #8e8e93;
+}
+
+/* ==============================
+   CHECKBOX
+================================ */
+.signup-row {
+  margin: 18px 0 28px;
+}
+
+.signup-check {
+  font-size: 14px;
+  color: #c7c7cc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signup-check span {
+  color: #d89357;
+  cursor: pointer;
+}
+
+/* ==============================
+   BUTTON
+================================ */
+.signup-btn {
+  width: 100%;
+  height: 54px;
+  background: linear-gradient(135deg, #c57a3a, #e1a46c);
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1c1c1e;
+  cursor: pointer;
+  margin-bottom: 28px;
+}
+
+/* ==============================
+   DIVIDER
+================================ */
+.signup-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.signup-divider span {
+  flex: 1;
+  height: 1px;
+  background: #2c2c2e;
+}
+
+.signup-divider p {
+  font-size: 13px;
+  color: #8e8e93;
+}
+
+/* ==============================
+   GOOGLE
+================================ */
+.signup-google {
+  width: 100%;
+  height: 52px;
+  background: #2c2c2e;
+  border: 1px solid #2c2c2e;
+  border-radius: 14px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.google-icon {
+  color: #4285f4;
+  font-weight: bold;
+}
+
+/* ==============================
+   FOOTER
+================================ */
+.signup-footer {
+  margin-top: 22px;
+  font-size: 14px;
+  text-align: center;
+  color: #8e8e93;
+}
+
+.signup-footer a {
+  color: #d89357;
+  text-decoration: none;
+}
+

@@ -1,0 +1,236 @@
+/* ==============================
+   MAIN BANNER
+================================ */
+
+.main-banner {
+  background-image: url("../images/banner-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 160px 0 120px;
+  position: relative;
+  color: #ffffff;
+}
+
+/* Overlay (optional for readability) */
+.main-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.main-banner>.container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==============================
+   GRID SYSTEM (Bootstrap-like)
+================================ */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-lg-12 {
+  width: 100%;
+}
+
+.col-lg-10 {
+  width: 83.3333%;
+}
+
+.offset-lg-1 {
+  margin-left: 8.3333%;
+}
+
+.col-lg-3 {
+  width: 25%;
+}
+
+.align-self-center {
+  align-self: center;
+}
+
+/* ==============================
+   TOP TEXT
+================================ */
+
+.top-text {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.header-text h6 {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  color: #e1a46c;
+}
+
+.header-text h2 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* ==============================
+   SEARCH FORM
+================================ */
+
+#search-form {
+  background: transparent;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin-left: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-bottom: 60px;
+}
+
+#search-form fieldset {
+  border: none;
+    background: transparent;
+  color: #e1a46c;
+  padding: 20px;
+  margin: 0;
+}
+
+.form-select,
+.searchText {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+}
+
+.searchText::placeholder {
+  color: white;
+}
+
+/* ==============================
+   SEARCH BUTTON
+================================ */
+
+.main-button {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #c57a3a, #e1a46c);
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.main-button i {
+  margin-right: 6px;
+}
+
+.main-button:hover {
+  background-color: #e1a46c;
+}
+
+/* ==============================
+   CATEGORIES (FIXED)
+================================ */
+
+.categories {
+  list-style: none;
+  display: flex;                 /* FIX: restore horizontal layout */
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 60px;              /* proper spacing below search form */
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.categories li {
+  text-align: center;
+  flex: 1;                       /* equal spacing */
+}
+
+.categories li a {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.categories li a:hover {
+  color: #e1a46c;
+}
+
+/* ==============================
+   CATEGORY ICON (FIXED)
+================================ */
+
+.categories .icon {
+  width: 70px;
+  height: 70px;
+  background-color: #000;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.categories .icon i {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+/* ==============================
+   RESPONSIVE FIXES
+================================ */
+
+@media (max-width: 991px) {
+
+  .categories {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .categories li {
+    flex: 0 0 30%;
+  }
+
+  .header-text h2 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .categories li {
+    flex: 0 0 45%;
+  }
+
+  .main-banner {
+    padding: 120px 0 80px;
+  }
+
+  .header-text h2 {
+    font-size: 26px;
+  }
+}

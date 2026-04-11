@@ -1,0 +1,117 @@
+/* Main Layout */
+.support-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Sidebar */
+.support-sidebar {
+  width: 260px;
+  padding: 40px 25px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.support-sidebar h3 {
+  font-size: 24px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* Sidebar Links */
+.support-sidebar a {
+  display: block;
+  color: #dcdcdc;
+  margin-bottom: 18px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.support-sidebar a:hover {
+  color: #00bfff;
+  padding-left: 8px;
+}
+
+/* Active link style */
+.support-sidebar a.active {
+  color: #00bfff;
+  font-weight: bold;
+}
+
+/* Content Area */
+.support-content {
+  flex: 1;
+  padding: 60px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Headings */
+.support-content h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.support-content h4 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #00bfff;
+}
+
+/* Paragraph */
+.support-content p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+/* List */
+.support-content ul {
+  margin-top: 10px;
+  margin-bottom: 15px;
+  padding-left: 20px;
+}
+
+.support-content ul li {
+  margin-bottom: 8px;
+  color: #dcdcdc;
+}
+
+/* Smooth animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .support-container {
+    flex-direction: column;
+  }
+
+  .support-sidebar {
+    width: 100%;
+    text-align: center;
+  }
+
+  .support-sidebar a {
+    display: inline-block;
+    margin: 10px 15px;
+  }
+
+  .support-content {
+    padding: 30px;
+  }
+}

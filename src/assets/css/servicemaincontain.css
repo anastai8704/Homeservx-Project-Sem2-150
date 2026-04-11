@@ -1,0 +1,60 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+}
+
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+
+/* STATS */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: #1e1e24;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.stat-card.orange {
+  background: linear-gradient(135deg, #f59e0b, #ff7e5f);
+  color: black;
+}
+
+/* SECTIONS */
+.section-card {
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.job-item,
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status.active {
+  background: green;
+}
+
+.status.pending {
+  background: orange;
+}
