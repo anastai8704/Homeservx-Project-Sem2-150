@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import jwt from 'jsonwebtoken';
 import {start,account,request,User,issueToken} from './helpers/security.js';
+const {default:ServiceProvider}=await import('../models/ServiceProvider.js');
 
 test('Authentication, role checks, CORS, provider ownership and validated service input',async()=>{
  const ctx=await start();
@@ -29,6 +30,9 @@ test('Authentication, role checks, CORS, provider ownership and validated servic
   assert.equal((await post(profile,{email:'provider@example.invalid'},customer.token)).status,403);
   const created=await post(profile,{email:'provider@example.invalid',requestStatus:'accepted'},provider.token);assert.equal(created.status,201);const record=await created.json();assert.equal(record.requestStatus,'pending');
   assert.equal((await post(add,{serviceName:'Test',servicePrice:'100'},provider.token)).status,403);
+  const legacy=await account('service_provider','legacy');
+  await ServiceProvider.create({email:'legacy@example.invalid',requestStatus:'accepted'});
+  assert.equal((await post(add,{serviceName:'Test',servicePrice:'100'},legacy.token)).status,403);
   const status='/api/serviceprovider/status/'+record._id;
   assert.equal((await request(ctx.base,status,{method:'PUT',token:customer.token,body:{status:'accepted'}})).status,403);
   assert.equal((await request(ctx.base,status,{method:'PUT',token:admin.token,body:{status:'wrong'}})).status,400);

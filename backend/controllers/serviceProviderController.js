@@ -6,11 +6,11 @@ export const createProfile=async(req,res,next)=>{
   try {
     const email=emailField(req.user.email);
     if (!email || (req.body?.email!==undefined && emailField(req.body.email)!==email)) return res.status(400).json({message:'Profile email must match your account'});
-    const profile={email,requestStatus:'pending'};
+    const profile={email,ownerId:req.user.id,requestStatus:'pending'};
     for(const [key,max] of Object.entries(fields)){const value=textField(req.body?.[key],max);if(value===null)return res.status(400).json({message:'Invalid '+key});profile[key]=value;}
-    if(await ServiceProvider.findOne({email}).collation({locale:'en',strength:2}))return res.status(409).json({message:'Profile already exists'});
+    if(await ServiceProvider.findOne({$or:[{ownerId:req.user.id},{email}]}).collation({locale:'en',strength:2}))return res.status(409).json({message:'Profile already exists'});
     res.status(201).json(await ServiceProvider.create(profile));
-  }catch(error){next(error);}
+  }catch(error){if(error.code===11000)return res.status(409).json({message:'Profile already exists'});next(error);}
 };
 export const getAllRequests=async(req,res,next)=>{
   try {res.json(await ServiceProvider.find().sort({createdAt:-1}));}catch(error){next(error);}

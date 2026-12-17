@@ -2,13 +2,14 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import dns from 'node:dns';
 import Payment from './models/Payment.js';
+import ServiceProvider from './models/ServiceProvider.js';
 import {createApp} from './app.js';
 
 try {
   const app=createApp();
   dns.setServers(['1.1.1.1','8.8.8.8']);
   await mongoose.connect(process.env.MONGO_URI);
-  await Payment.init(); // Ensure replay-protection indexes exist before accepting payments.
+  await Promise.all([Payment.init(),ServiceProvider.init()]); // Ensure uniqueness indexes before serving requests.
   console.log('MongoDB Connected');
   const port=process.env.PORT||5000;
   app.listen(port,()=>console.log('Server running on port '+port));

@@ -8,7 +8,7 @@ router.get('/all',async(req,res,next)=>{
 });
 router.post('/add',authenticate,allowRoles('service_provider'),async(req,res,next)=>{
   try {
-    const approved=await ServiceProvider.findOne({email:req.user.email,requestStatus:{$in:['accepted','approved']}}).collation({locale:'en',strength:2});
+    const approved=await ServiceProvider.findOne({ownerId:req.user.id,requestStatus:{$in:['accepted','approved']}});
     if(!approved)return res.status(403).json({message:'An approved provider profile is required'});
     const name=textField(req.body?.serviceName,150,true),price=moneyField(req.body?.servicePrice);
     const description=textField(req.body?.description,2000),category=textField(req.body?.category,100),duration=textField(req.body?.duration,100);

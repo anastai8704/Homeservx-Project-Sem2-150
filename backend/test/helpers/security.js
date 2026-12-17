@@ -8,13 +8,14 @@ process.env.CORS_ORIGINS='http://localhost:3000';
 const {createApp}=await import('../../app.js');
 const {default:User}=await import('../../models/User.js');
 const {default:Payment}=await import('../../models/Payment.js');
+const {default:ServiceProvider}=await import('../../models/ServiceProvider.js');
 const {issueToken}=await import('../../middleware/security.js');
 export {User,Payment,issueToken};
 export async function start(){
  const uri=process.env.HSX_TEST_MONGO_URI;
  assert.ok(uri&&/^mongodb:\/\/127\.0\.0\.1(?::\d+)?\//.test(uri),'Local MongoDB test URI required');
  await mongoose.connect(uri,{dbName:'homeservx_security_ci_'+process.pid});
- await Promise.all([User.init(),Payment.init()]);
+ await Promise.all([User.init(),Payment.init(),ServiceProvider.init()]);
  const app=createApp();const server=app.listen(0,'127.0.0.1');
  await new Promise((resolve,reject)=>{if(server.listening)resolve();else{server.once('listening',resolve);server.once('error',reject);}});
  const base='http://127.0.0.1:'+server.address().port;
