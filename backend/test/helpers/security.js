@@ -5,10 +5,10 @@ process.env.JWT_SECRET='ci-test-only-random-looking-signing-key-27d2c9d3';
 process.env.RAZORPAY_KEY_ID='rzp_test_ci_placeholder';
 process.env.RAZORPAY_KEY_SECRET='ci-only-not-a-real-secret';
 process.env.CORS_ORIGINS='http://localhost:3000';
-const {createApp}=await import('../app.js');
-const {default:User}=await import('../models/User.js');
-const {default:Payment}=await import('../models/Payment.js');
-const {issueToken}=await import('../middleware/security.js');
+const {createApp}=await import('../../app.js');
+const {default:User}=await import('../../models/User.js');
+const {default:Payment}=await import('../../models/Payment.js');
+const {issueToken}=await import('../../middleware/security.js');
 export {User,Payment,issueToken};
 export async function start(){
  const uri=process.env.HSX_TEST_MONGO_URI;
