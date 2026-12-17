@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../api";
 import ServiceProviderDashboardSidebar from "./DashboardSidebar";
 import DashboardHeader from "../component/DashboardHeader";
 import "../assets/css/AdminRequests.css";
@@ -16,7 +16,7 @@ const AdminRequests = () => {
     const fetchRequests = async () => {
         try {
             setLoading(true);
-            const res = await axios.get("http://localhost:5000/api/serviceprovider/all");
+            const res = await axios.get("/serviceprovider/all");
             setRequests(res.data);
         } catch (error) {
             console.error(error);
@@ -29,7 +29,7 @@ const AdminRequests = () => {
     const updateStatus = async (id, status) => {
         try {
             await axios.put(
-                `http://localhost:5000/api/serviceprovider/status/${id}`,
+                `/serviceprovider/status/${id}`,
                 { status }
             );
 

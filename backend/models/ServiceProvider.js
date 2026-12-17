@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 
 const ServiceProviderSchema = new mongoose.Schema({
+  ownerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   email: { type: String, required: true },
   phone: String,
   experience: String,
@@ -17,4 +18,5 @@ const ServiceProviderSchema = new mongoose.Schema({
   }
 }, { timestamps: true });
 
+ServiceProviderSchema.index({ownerId:1},{unique:true,partialFilterExpression:{ownerId:{$type:'objectId'}}});
 export default mongoose.model("ServiceProvider", ServiceProviderSchema);

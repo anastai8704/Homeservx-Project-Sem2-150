@@ -2,7 +2,7 @@ name: Dependency security audit
 
 on:
   push:
-    branches: [main, 'security/compatible-dependency-remediation']
+    branches: [main, 'security/compatible-dependency-remediation', 'security/application-hardening']
     paths:
       - 'package.json'
       - 'package-lock.json'
@@ -96,6 +96,6 @@ jobs:
         run: npm install --global npm@11.21.3 --ignore-scripts
       - run: npm ci
       - name: Check application syntax
-        run: find config controllers models routes -name '*.js' -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} + && node --check server.js
+        run: find config controllers middleware models routes -name '*.js' -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} + && node --check server.js && node --check app.js
       - name: Test payments, uploads and MongoDB model compatibility
         run: npm test

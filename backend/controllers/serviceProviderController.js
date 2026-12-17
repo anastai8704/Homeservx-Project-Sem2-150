@@ -1,62 +1,26 @@
-import ServiceProvider from "../models/ServiceProvider.js";
-
-// CREATE PROFILE
-export const createProfile = async (req, res) => {
+import mongoose from 'mongoose';
+import ServiceProvider from '../models/ServiceProvider.js';
+import {emailField,textField} from '../middleware/security.js';
+const fields={phone:32,experience:80,description:2000,address:500,city:100,state:100,pincode:20,workingDays:100,workingHours:100};
+export const createProfile=async(req,res,next)=>{
   try {
-    const profile = new ServiceProvider({
-      ...req.body,
-      requestStatus: "pending"
-    });
-
-    await profile.save();
-    res.status(201).json(profile);
-
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: error.message });
-  }
+    const email=emailField(req.user.email);
+    if (!email || (req.body?.email!==undefined && emailField(req.body.email)!==email)) return res.status(400).json({message:'Profile email must match your account'});
+    const profile={email,ownerId:req.user.id,requestStatus:'pending'};
+    for(const [key,max] of Object.entries(fields)){const value=textField(req.body?.[key],max);if(value===null)return res.status(400).json({message:'Invalid '+key});profile[key]=value;}
+    if(await ServiceProvider.findOne({$or:[{ownerId:req.user.id},{email}]}).collation({locale:'en',strength:2}))return res.status(409).json({message:'Profile already exists'});
+    res.status(201).json(await ServiceProvider.create(profile));
+  }catch(error){if(error.code===11000)return res.status(409).json({message:'Profile already exists'});next(error);}
 };
-
-// GET ALL REQUESTS (ADMIN)
-export const getAllRequests = async (req, res) => {
-  try {
-    const requests = await ServiceProvider.find().sort({ createdAt: -1 });
-    res.json(requests);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+export const getAllRequests=async(req,res,next)=>{
+  try {res.json(await ServiceProvider.find().sort({createdAt:-1}));}catch(error){next(error);}
 };
-
-export const getStatusByEmail = async (req, res) => {
+export const updateStatus=async(req,res,next)=>{
   try {
-    const { email } = req.params;
-
-    const provider = await ServiceProvider.findOne({ email });
-
-    if (!provider) {
-      return res.json({ status: "not_created" });
-    }
-
-    res.json({ status: provider.requestStatus });
-
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-// UPDATE STATUS
-export const updateStatus = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { status } = req.body;
-
-    const updated = await ServiceProvider.findByIdAndUpdate(
-      id,
-      { requestStatus: status },
-      { new: true }
-    );
-
+    const status=req.body?.status;
+    if(!mongoose.isObjectIdOrHexString(req.params.id)||!['accepted','rejected'].includes(status))return res.status(400).json({message:'Invalid request status or ID'});
+    const updated=await ServiceProvider.findOneAndUpdate({_id:req.params.id,requestStatus:'pending'},{$set:{requestStatus:status}},{new:true,runValidators:true});
+    if(!updated)return res.status(409).json({message:'Request not found or already processed'});
     res.json(updated);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+  }catch(error){next(error);}
 };

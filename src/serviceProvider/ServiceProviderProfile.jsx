@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import axios from "../api";
 import "../assets/css/ServiceProviderProfile.css";
 import ServiceProviderDashboardSidebar from "./ServiceProviderDashboardSidebar";
 import DashboardHeader from "../component/DashboardHeader";
@@ -30,7 +30,7 @@ const ServiceProviderProfile = () => {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/serviceprovider/create", {
+      await axios.post("/serviceprovider/create", {
         ...formData,
         requestStatus: "pending"
       });

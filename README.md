@@ -67,7 +67,7 @@ npm ci
 npm start
 ```
 
-Create a local `backend/.env` before starting the backend. Use your own development values for `MONGO_URI`, `PORT`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Never commit real credentials. The server defaults to port 5000.
+Create a local `backend/.env` before starting the backend. Use your own development values for `MONGO_URI`, `PORT`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Never commit real credentials. Generate a fresh JWT_SECRET with a cryptographically secure generator (for example, node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"). Set CORS_ORIGINS to exact frontend origins; production requires HTTPS. Old login tokens will no longer work. Sign in again after updating configuration. The server defaults to port 5000.
 
 In a separate terminal, start the frontend from the repository root:
 
@@ -86,3 +86,10 @@ Academic project; no live deployment is currently provided. The setup instructio
 ## Connect
 
 [Anas Tai on LinkedIn](https://www.linkedin.com/in/anastai) · [GitHub profile](https://github.com/anastai8704)
+
+## Security and demo limitations
+
+- Public signup creates customer/provider accounts only. Admin/worker roles must be assigned by a trusted database operator to a verified account; no public admin registration endpoint exists. Provider profiles must be accepted by an admin and linked to the account ID before adding services. Existing unlinked profiles require a trusted operator to verify the provider identity and set ownerId to the corresponding verified User ID; no automatic email-only linking is performed. Do not grant roles to unverified accounts.
+- The payment demo retains the fixed INR 500 AC-repair price. Orders are stored with their owner before verification. Verification checks the gateway signature and captured amount/currency/order, and atomically records success. Configure automatic capture in Razorpay test mode. Webhook reconciliation, refunds, booking-based pricing and live payment validation are not implemented. Do not use this academic demo for real payments without those controls and review.
+- Uploads accept authenticated JPEG/PNG/WebP images up to 5 MB. Returned Cloudinary URLs are public; never upload identity documents or confidential files. The preview list is local to the current upload session. Image signature checks are not malware scanning.
+- Authentication uses a bearer token stored by the existing UI in localStorage; XSS can still steal it. Rate limits are per process and require a shared store and trusted proxy configuration for production. Existing exposed credentials must be rotated separately. This is not a production security certification.
