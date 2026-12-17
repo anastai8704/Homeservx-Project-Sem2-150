@@ -2,7 +2,7 @@
 
 [Architecture](docs/ARCHITECTURE.md) · [Security policy](SECURITY.md) · [Security operations](docs/SECURITY-OPERATIONS.md)
 
-[![CI](https://github.com/anastai8704/Homeservx-Project-Sem2-150/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/anastai8704/Homeservx-Project-Sem2-150/actions/workflows/dependency-audit.yml)
+[![CI](https://github.com/anastai8704/HomeServX/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/anastai8704/HomeServX/actions/workflows/dependency-audit.yml)
 
 **Full-stack home service booking platform | Academic team project**
 
