@@ -21,3 +21,22 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Security: local environment files at any directory level
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated output in nested projects
+node_modules/
+coverage/
+build/
+dist/
+
+# Local logs and private key material
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+Thumbs.db
