@@ -45,6 +45,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - name: Match lockfile resolver version
+        run: npm install --global npm@11.21.3 --ignore-scripts
       - name: Audit locked dependencies without installing packages
         working-directory: ${{ matrix.directory }}
         run: npm audit --package-lock-only --ignore-scripts --audit-level=high
@@ -59,6 +61,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - name: Match lockfile resolver version
+        run: npm install --global npm@11.21.3 --ignore-scripts
       - run: npm ci
       - run: npm test
       - run: npm run build
@@ -88,6 +92,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - name: Match lockfile resolver version
+        run: npm install --global npm@11.21.3 --ignore-scripts
       - run: npm ci
       - name: Check application syntax
         run: find config controllers models routes -name '*.js' -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} + && node --check server.js
