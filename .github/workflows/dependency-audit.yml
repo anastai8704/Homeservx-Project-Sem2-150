@@ -2,13 +2,17 @@ name: Dependency security audit
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'security/compatible-dependency-remediation']
     paths:
       - 'package.json'
       - 'package-lock.json'
       - 'backend/package.json'
       - 'backend/package-lock.json'
       - '.github/workflows/dependency-audit.yml'
+      - 'src/**'
+      - 'index.html'
+      - 'vite.config.mjs'
+      - 'backend/**'
   pull_request:
     paths:
       - 'package.json'
@@ -16,6 +20,10 @@ on:
       - 'backend/package.json'
       - 'backend/package-lock.json'
       - '.github/workflows/dependency-audit.yml'
+      - 'src/**'
+      - 'index.html'
+      - 'vite.config.mjs'
+      - 'backend/**'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +45,57 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - name: Match lockfile resolver version
+        run: npm install --global npm@11.21.3 --ignore-scripts
       - name: Audit locked dependencies without installing packages
         working-directory: ${{ matrix.directory }}
         run: npm audit --package-lock-only --ignore-scripts --audit-level=high
+
+  frontend-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Match lockfile resolver version
+        run: npm install --global npm@11.21.3 --ignore-scripts
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  backend-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      HSX_TEST_MONGO_URI: mongodb://127.0.0.1:27017/homeservx_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Match lockfile resolver version
+        run: npm install --global npm@11.21.3 --ignore-scripts
+      - run: npm ci
+      - name: Check application syntax
+        run: find config controllers models routes -name '*.js' -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} + && node --check server.js
+      - name: Test payments, uploads and MongoDB model compatibility
+        run: npm test
