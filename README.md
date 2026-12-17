@@ -1,70 +1,88 @@
-# Getting Started with Create React App
+# HomeServX
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Full-stack home service booking platform | Academic team project**
 
-## Available Scripts
+![MERN Stack](https://img.shields.io/badge/Stack-MERN-15803D?style=flat-square)
+![Razorpay](https://img.shields.io/badge/Payments-Razorpay-2563EB?style=flat-square)
+![Project](https://img.shields.io/badge/Status-Academic%20Project-475569?style=flat-square)
 
-In the project directory, you can run:
+HomeServX connects customers with home service providers for services such as electrical repairs, plumbing, AC repair and home cleaning. The application is organized around customer, service provider, worker and admin interfaces.
 
-### `npm start`
+## Features and modules
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Customer registration, login and service browsing
+- Service provider dashboards and service management
+- Worker dashboard and service assignment workflow
+- Admin dashboard and service provider requests
+- Razorpay payment integration
+- Cloudinary file and image uploads
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technology stack
 
-### `npm test`
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, React Router, Bootstrap, Axios |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Integrations | Razorpay, Cloudinary |
+| Development | npm, Git, GitHub |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## My contribution
 
-### `npm run build`
+**Anas Tai** — Razorpay payment gateway integration and project documentation, as part of an MCA academic team project at Uka Tarsadia University.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Repository structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+src/
+  admin/
+  customer/
+  serviceProvider/
+  worker/
+  component/
+backend/
+  config/
+  controllers/
+  models/
+  routes/
+  server.js
+package.json
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Local development
 
-### `npm run eject`
+Prerequisites: Node.js, npm, MongoDB and your own development credentials for Razorpay and Cloudinary.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Install frontend dependencies from the repository root:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm ci
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Install backend dependencies and start the server:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+cd backend
+npm ci
+npm start
+```
 
-## Learn More
+Create a local `backend/.env` before starting the backend. Use your own development values for `MONGO_URI`, `PORT`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Never commit real credentials. The server defaults to port 5000.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+In a separate terminal, start the frontend from the repository root:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm start
+```
 
-### Code Splitting
+Open http://localhost:3000 for local development.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Other frontend commands: `npm test` and `npm run build`.
 
-### Analyzing the Bundle Size
+## Project status
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Academic project; no live deployment is currently provided. The setup instructions are based on the repository configuration, and have not been independently run or tested.
 
-### Making a Progressive Web App
+## Connect
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[Anas Tai on LinkedIn](https://www.linkedin.com/in/anastai) · [GitHub profile](https://github.com/anastai8704)
