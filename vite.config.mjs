@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [react()],
   server: { port: 3000, strictPort: true, host: 'localhost' },
   build: { outDir: 'build' },
-  test: { environment: 'jsdom', setupFiles: ['./src/setupTests.js'], globals: true },
+  test: { include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}'], environment: 'jsdom', setupFiles: ['./src/setupTests.js'], globals: true },
 });
