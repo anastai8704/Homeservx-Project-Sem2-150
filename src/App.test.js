@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import App from './App';
+import SafetyGuidelines from './component/SafetyGuidelines';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('renders the HomeServX safety information', () => {
+  render(<SafetyGuidelines />);
+  expect(screen.getByRole('heading', { name: /homeservex safety guidelines/i })).toBeInTheDocument();
+  expect(screen.getByText(/digital payments are secured and encrypted/i)).toBeInTheDocument();
 });
