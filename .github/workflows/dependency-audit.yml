@@ -10,6 +10,8 @@ on:
       - 'backend/package-lock.json'
       - '.github/workflows/dependency-audit.yml'
       - 'src/**'
+      - 'index.html'
+      - 'vite.config.mjs'
       - 'backend/**'
   pull_request:
     paths:
@@ -19,6 +21,8 @@ on:
       - 'backend/package-lock.json'
       - '.github/workflows/dependency-audit.yml'
       - 'src/**'
+      - 'index.html'
+      - 'vite.config.mjs'
       - 'backend/**'
   workflow_dispatch:
 
@@ -56,12 +60,24 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npm test -- --watchAll=false --runInBand
+      - run: npm test
       - run: npm run build
 
   backend-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      HSX_TEST_MONGO_URI: mongodb://127.0.0.1:27017/homeservx_test
     defaults:
       run:
         working-directory: backend
@@ -75,5 +91,5 @@ jobs:
       - run: npm ci
       - name: Check application syntax
         run: find config controllers models routes -name '*.js' -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} + && node --check server.js
-      - name: Test Razorpay order and signature logic without external services
-        run: node --test test/payment.test.js
+      - name: Test payments, uploads and MongoDB model compatibility
+        run: npm test

@@ -21,7 +21,7 @@ HomeServX connects customers with home service providers for services such as el
 
 | Layer | Technologies |
 | --- | --- |
-| Frontend | React, React Router, Bootstrap, Axios |
+| Frontend | React, Vite, React Router, Bootstrap, Axios |
 | Backend | Node.js, Express |
 | Database | MongoDB, Mongoose |
 | Integrations | Razorpay, Cloudinary |
@@ -51,7 +51,7 @@ package.json
 
 ## Local development
 
-Prerequisites: Node.js, npm, MongoDB and your own development credentials for Razorpay and Cloudinary.
+Prerequisites: Node.js 22.12+ (Node 22 LTS recommended), npm, MongoDB and your own development credentials for Razorpay and Cloudinary.
 
 Install frontend dependencies from the repository root:
 
@@ -77,7 +77,7 @@ npm start
 
 Open http://localhost:3000 for local development.
 
-Other frontend commands: `npm test` and `npm run build`.
+Other frontend commands: `npm test` and `npm run build` (output in `build/`). Vite preserves the development port 3000. Backend regression tests use an isolated local MongoDB and mocked Razorpay/Cloudinary calls; set `HSX_TEST_MONGO_URI=mongodb://127.0.0.1:27017/homeservx_test` before running `npm test` in `backend/`.
 
 ## Project status
 
