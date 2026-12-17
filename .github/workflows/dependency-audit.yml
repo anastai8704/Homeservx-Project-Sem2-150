@@ -74,6 +74,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - name: Check application syntax
-        run: find config controllers models routes -name '*.js' -exec node --check {} \\; && node --check server.js
+        run: find config controllers models routes -name '*.js' -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} + && node --check server.js
       - name: Test Razorpay order and signature logic without external services
         run: node --test test/payment.test.js
