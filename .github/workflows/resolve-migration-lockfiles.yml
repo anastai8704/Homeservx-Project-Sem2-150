@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           for dir in . backend; do
-            (cd "$dir" && npm install --package-lock-only --ignore-scripts)
+            (cd "$dir" && rm -f package-lock.json && npm install --package-lock-only --ignore-scripts)
             (cd "$dir" && npm audit fix --package-lock-only --ignore-scripts) || echo "Remaining advisories in $dir"
           done
           git diff --exit-code -- package.json backend/package.json
