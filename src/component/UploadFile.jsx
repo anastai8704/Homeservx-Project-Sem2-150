@@ -1,57 +1,23 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
-
-function App() {
-  const [image, setImage] = useState("");
-  const [allImages, setAllImages] = useState([]);
-
-  // Convert file to Base64
-  const convertToBase64 = (file) => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = (error) => reject(error);
-    });
+import React,{useState} from 'react';
+import api from '../api';
+function App(){
+  const [image,setImage]=useState(null);
+  const [allImages,setAllImages]=useState([]);
+  const [busy,setBusy]=useState(false);
+  const uploadImage=async()=>{
+    if(!image||busy)return;
+    if(image.size>5*1024*1024){alert('Maximum image size is 5 MB');return;}
+    setBusy(true);
+    try{const form=new FormData();form.append('file',image);const {data}=await api.post('/upload',form);setAllImages(old=>[{_id:crypto.randomUUID(),imageUrl:data.url},...old]);}
+    catch(error){alert(error.response?.data?.message||'Upload failed');}
+    finally{setBusy(false);}
   };
-
-  const handleFileUpload = async (e) => {
-    const file = e.target.files[0];
-    const base64 = await convertToBase64(file);
-    setImage(base64);
-  };
-
-  const uploadImage = async () => {
-    await axios.post("http://localhost:5000/upload", { image });
-    fetchImages();
-  };
-
-  const fetchImages = async () => {
-    const res = await axios.get("http://localhost:5000/images");
-    setAllImages(res.data);
-  };
-
-  useEffect(() => {
-    fetchImages();
-  }, []);
-
-  return (
-    <div>
-      <h2>Upload Image</h2>
-      <input type="file" onChange={handleFileUpload} />
-      <button onClick={uploadImage}>Upload</button>
-
-      <h2>All Images</h2>
-      {allImages.map((img) => (
-        <img
-          key={img._id}
-          src={img.imageUrl}
-          alt="uploaded"
-          width="200"
-        />
-      ))}
-    </div>
-  );
+  return <div>
+    <h2>Upload Image</h2>
+    <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setImage(e.target.files?.[0]||null)}/>
+    <button onClick={uploadImage} disabled={busy}>Upload</button>
+    <h2>All Images</h2>
+    {allImages.map(img=><img key={img._id} src={img.imageUrl} alt="uploaded" width="200"/>)}
+  </div>;
 }
-
 export default App;

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../api";
 
 function Services() {
 
@@ -12,7 +12,7 @@ function Services() {
   const fetchServices = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/service/all"
+        "/service/all"
       );
       setServices(res.data);
     } catch (error) {

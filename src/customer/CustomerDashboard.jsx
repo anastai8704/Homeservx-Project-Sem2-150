@@ -1,45 +1,9 @@
 import React from "react";
-import axios from "axios";
+import { openDemoCheckout } from "./checkout";
 
 function CustomerDashboard() {
 
-  const handlePayment = async () => {
-
-    try {
-
-      const order = await axios.post(
-        "http://localhost:5000/api/payment/create-order",
-        { amount: 500 }
-      );
-
-      const options = {
-        key: "rzp_test_SNV7ldv6em1xXR",
-        amount: order.data.amount,
-        currency: "INR",
-        order_id: order.data.id,
-
-        handler: async function (response) {
-
-          await axios.post(
-            "http://localhost:5000/api/payment/verify",
-            response
-          );
-
-          alert("Payment Successful");
-
-        }
-      };
-
-      const rzp = new window.Razorpay(options);
-      rzp.open();
-
-    } catch (error) {
-
-      console.log(error);
-
-    }
-
-  };
+  const handlePayment = openDemoCheckout;
 
   return (
 

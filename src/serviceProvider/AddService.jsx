@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import axios from "../api";
 import "../assets/css/addservice.css";
 import ServiceProviderDashboardSidebar from "./ServiceProviderDashboardSidebar";
 import DashboardHeader from "../component/DashboardHeader";
@@ -28,7 +28,7 @@ const AddService = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/service/add",
+        "/service/add",
         formData
       );
 
