@@ -1,5 +1,7 @@
 # HomeServX
 
+[![CI](https://github.com/anastai8704/Homeservx-Project-Sem2-150/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/anastai8704/Homeservx-Project-Sem2-150/actions/workflows/dependency-audit.yml)
+
 **Full-stack home service booking platform | Academic team project**
 
 ![MERN Stack](https://img.shields.io/badge/Stack-MERN-15803D?style=flat-square)
@@ -59,15 +61,14 @@ Install frontend dependencies from the repository root:
 npm ci
 ```
 
-Install backend dependencies and start the server:
+Install backend dependencies:
 
 ```bash
 cd backend
 npm ci
-npm start
 ```
 
-Create a local `backend/.env` before starting the backend. Use your own development values for `MONGO_URI`, `PORT`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Never commit real credentials. Generate a fresh JWT_SECRET with a cryptographically secure generator (for example, node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"). Set CORS_ORIGINS to exact frontend origins; production requires HTTPS. Old login tokens will no longer work. Sign in again after updating configuration. The server defaults to port 5000.
+Create a local `backend/.env` before starting the backend. Use your own development values for `MONGO_URI`, `PORT`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Never commit real credentials. Generate a fresh JWT_SECRET with a cryptographically secure generator (for example, node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"). Set CORS_ORIGINS to exact frontend origins; production requires HTTPS. Old login tokens will no longer work. Sign in again after updating configuration. The server defaults to port 5000. After creating `backend/.env` from the [configuration template](backend/.env.example), run `npm start` inside `backend/`.
 
 In a separate terminal, start the frontend from the repository root:
 
@@ -81,7 +82,7 @@ Other frontend commands: `npm test` and `npm run build` (output in `build/`). Vi
 
 ## Project status
 
-Academic project; no live deployment is currently provided. The setup instructions are based on the repository configuration, and have not been independently run or tested.
+Academic project; no live deployment is currently provided. GitHub Actions runs frontend regression tests/build and backend integration checks with isolated MongoDB and mocked external integrations. The latest verified main-branch run passed. Local setup and live gateway behavior have not been independently exercised.
 
 ## Connect
 
